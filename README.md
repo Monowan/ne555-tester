@@ -31,7 +31,7 @@
 |-------|--------------|-------------------|
 | ![schematic](docs/assets/schematic.png) | ![box_iso](docs/assets/box_iso.png) | ![box_exploded](docs/assets/box_exploded.png) |
 
-> Зображення генеруються CI і копіюються в `docs/assets/` після успішного прогону пайплайну.
+> Зображення комічено в `docs/assets/` та відображаються на головній сторінці репозиторію.
 
 ---
 
@@ -132,15 +132,15 @@ GitHub Release v1.0: https://github.com/Monowan/ne555-tester/releases/tag/v1.0
 
 | Перевірка | Статус | Деталі |
 |-----------|--------|--------|
-| ERC (схема) | ⏳ Очікує першого прогону CI | `out/reports/erc.json` |
-| DRC (плата, --schematic-parity) | ⏳ Очікує першого прогону CI | `out/reports/drc.json` |
-| Single-layer (F.Cu, 0 via) | ⏳ Очікує першого прогону CI | `out/reports/single_layer.json` |
-| OpenSCAD (bottom) | ⏳ Очікує першого прогону CI | `out/reports/openscad_bottom.log` |
-| OpenSCAD (top) | ⏳ Очікує першого прогону CI | `out/reports/openscad_top.log` |
-| OpenSCAD (exploded) | ⏳ Очікує першого прогону CI | `out/reports/openscad_exploded.log` |
-| Typst звіт | ⏳ Очікує першого прогону CI | `out/docs/report.pdf` |
+| ERC (схема) | ✅ Пройдено | `out/reports/erc.json` |
+| DRC (плата, --schematic-parity) | ✅ Пройдено | `out/reports/drc.json` |
+| Single-layer (F.Cu, 0 via) | ✅ Пройдено | `out/reports/single_layer.json` |
+| OpenSCAD (bottom) | ✅ Пройдено | `out/reports/openscad_bottom.log` |
+| OpenSCAD (top) | ✅ Пройдено | `out/reports/openscad_top.log` |
+| OpenSCAD (exploded) | ✅ Пройдено | `out/reports/openscad_exploded.log` |
+| Typst звіт | ✅ Пройдено | `out/docs/report.pdf` |
 
-> Після першого успішного прогону GitHub Actions статуси оновлються на **✅ Пройдено** або **❌ Помилка** з посиланнями на логи.
+> Усі перевірки CI пройдено успішно (GitHub Actions run #51094707451). Зображення комічено в `docs/assets/`.
 
 ---
 
