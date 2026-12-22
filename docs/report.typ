@@ -16,7 +16,7 @@ It aggregates ERC, DRC, single-layer check, enclosure, and fabrication outputs.
 == Inputs
 - Schematic: #schematic
 - PCB: #board
-- Target layer: B.Cu (single layer)
+- Target layer: F.Cu (single layer)
 
 == ERC
 #if file("out/reports/erc.json")
@@ -40,17 +40,37 @@ It aggregates ERC, DRC, single-layer check, enclosure, and fabrication outputs.
 #endif
 
 == Enclosure
-#if file("out/enclosure/box.stl")
-  STL: out/enclosure/box.stl
+#if file("out/enclosure/box_bottom.stl")
+  STL bottom: out/enclosure/box_bottom.stl
 #else
-  No STL produced.
+  No bottom STL produced.
 #endif
 
-#if file("out/enclosure/box_iso.png")
-  *Figure:* Enclosure isometric view.
-  image("out/enclosure/box_iso.png", width: 120mm)
+#if file("out/enclosure/box_top.stl")
+  STL top: out/enclosure/box_top.stl
+#else
+  No top STL produced.
+#endif
+
+#if file("out/enclosure/box_bottom_iso.png")
+  *Figure:* Enclosure bottom isometric view.
+  image("out/enclosure/box_bottom_iso.png", width: 120mm)
 #else
   No enclosure PNG.
+#endif
+
+#if file("out/enclosure/box_top_iso.png")
+  *Figure:* Enclosure top isometric view.
+  image("out/enclosure/box_top_iso.png", width: 120mm)
+#else
+  No enclosure top PNG.
+#endif
+
+#if file("out/enclosure/box_exploded.png")
+  *Figure:* Enclosure exploded view.
+  image("out/enclosure/box_exploded.png", width: 120mm)
+#else
+  No enclosure exploded PNG.
 #endif
 
 == Fabrication outputs (kibot)
