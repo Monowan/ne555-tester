@@ -25,13 +25,13 @@
 
 | Плата (top) | Плата (bottom) | Плата (iso) |
 |-------------|----------------|-------------|
-| ![pcb_top](docs/assets/pcb_top.png) | ![pcb_bottom](docs/assets/pcb_bottom.png) | ![pcb_iso](docs/assets/pcb_iso.png) |
+| ![pcb_top](docs/releases/pcb_top.png) | ![pcb_bottom](docs/releases/pcb_bottom.png) | ![pcb_iso](docs/releases/pcb_iso.png) |
 
 | Схема | Корпус (iso) | Корпус (exploded) |
 |-------|--------------|-------------------|
-| ![schematic](docs/assets/schematic.png) | ![box_iso](docs/assets/box_iso.png) | ![box_exploded](docs/assets/box_exploded.png) |
+| ![schematic](docs/releases/schematic.png) | ![box_iso](docs/releases/box_iso.png) | ![box_exploded](docs/releases/box_exploded.png) |
 
-> Зображення комічено в `docs/assets/` та відображаються на головній сторінці репозиторію.
+> Зображення комічено в `docs/releases/` та відображаються на головній сторінці репозиторію.
 
 ---
 
