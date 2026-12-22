@@ -1,0 +1,131 @@
+{
+  "board": {
+    "design_settings": {
+      "default_trace_width": 0.2,
+      "default_via_size": 0.4,
+      "default_via_drill": 0.3
+    },
+    "meta": {
+      "filename": "ne555-tester.kicad_pro",
+      "version": 2,
+      "uuid": "ne555-tester-project-uuid"
+    },
+    "net_settings": {
+      "class": [
+        {
+          "clearance": 0.2,
+          "diff_pair_gap": 0.2,
+          "diff_pair_via_gap": 0.2,
+          "diff_pair_width": 0.2,
+          "diagonal_trace_width": 0.2,
+          "differential_pair": false,
+          "line_style": 0,
+          "micro_via_drill": 0.2,
+          "micro_via_size": 0.2,
+          "name": "Default",
+          "pcb_color": "rgba(0, 0, 0, 0)",
+          "solder_mask_clearance": 0.0,
+          "solder_mask_min_width": 0.0,
+          "trace_width": 0.2,
+          "via_diameter": 0.4,
+          "via_drill": 0.3,
+          "w_length": 0.0,
+          "w_offset": 0.0
+        }
+      ]
+    },
+    "schematic": {
+      "design_settings": {
+        "default_connection_style": 0,
+        "default_junction_style": 0,
+        "erase_unused_globals": false,
+        "global_spice_library": "",
+        "global_spice_model": "",
+        "junction_size": 0.0508,
+        "label_options": {
+          "fields": [
+            "Reference",
+            "Value",
+            "Footprint",
+            "Datasheet"
+          ]
+        },
+        "net_formatting": {
+          "default_net_name": "Net-"
+        },
+        "pin_symbol_size": 0.0508,
+        "spice_netlist_include": false,
+        "spice_netlist_path": "",
+        "title": "NE555/LM555 Tester"
+      },
+      "erc_violation_severity": {
+        "bus_to_bus": "Error",
+        "bus_to_pin": "Error",
+        "bus_to_type": "Error",
+        "err_type_to_err_type": "Error",
+        "input_to_errcode": "Error",
+        "input_to_input": "Warning",
+        "input_to_output": "Error",
+        "input_to_passive": "Warning",
+        "input_to_power_in": "Warning",
+        "input_to_tri_state": "Warning",
+        "no_connection": "Warning",
+        "output_to_bus": "Error",
+        "output_to_output": "Error",
+        "output_to_passive": "Warning",
+        "output_to_power_in": "Error",
+        "output_to_tri_state": "Warning",
+        "power_in_to_bus": "Error",
+        "power_in_to_pin": "Error",
+        "power_in_to_power_in": "Warning",
+        "tri_state_to_bus": "Warning",
+        "tri_state_to_pin": "Warning",
+        "tri_state_to_type": "Warning",
+        "type_to_bus": "Warning",
+        "type_to_pin": "Warning",
+        "type_to_type": "Warning"
+      },
+      "lib_table": {
+        "legacy": false,
+        "libs": [
+          {
+            "name": "Device",
+            "path": "${KIPRJMOD}/../../../share/kicad/symbols/Device.kicad_sym",
+            "type": "KiCad",
+            "uri": "${KIPRJMOD}/../../../share/kicad/symbols/Device.kicad_sym"
+          },
+          {
+            "name": "power",
+            "path": "${KIPRJMOD}/../../../share/kicad/symbols/power.kicad_sym",
+            "type": "KiCad",
+            "uri": "${KIPRJMOD}/../../../share/kicad/symbols/power.kicad_sym"
+          }
+        ]
+      }
+    }
+  },
+  "project": {
+    "meta": {
+      "filename": "ne555-tester.kicad_pro",
+      "version": 1,
+      "uuid": "ne555-tester-project-uuid"
+    },
+    "root_sheet": "hardware/board.kicad_sch",
+    "sheets": [
+      {
+        "name": "root",
+        "path": "hardware/board.kicad_sch",
+        "page_settings": {
+          "paper": "A4",
+          "title_block": {
+            "company": "Open Source",
+            "date": "2026-12-22",
+            "rev": "v1.0",
+            "title": "NE555/LM555 Tester"
+          }
+        }
+      }
+    ],
+    "version": 1
+  }
+}
