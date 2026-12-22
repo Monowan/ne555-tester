@@ -30,14 +30,12 @@ jobs:
           freerouting-cli --version || true
 
       - name: Smoke test (no board)
-        if: ${{ !files('hardware/board.kicad_sch') }}
         run: |
           echo "== kicad-cli =="; kicad-cli --version || true
           echo "== kibot =="; kibot --version || true
           echo "== freerouting-cli =="; freerouting-cli --version || true
 
       - name: Full PCB flow
-        if: ${{ files('hardware/board.kicad_sch') }}
         run: |
           kicad-cli sch erc \
             --format json \
