@@ -1,7 +1,7 @@
 (kicad_sch
-  (version 10.0.0)
+  (version 2024.02.1)
   (generator "kicad_sch")
-  (generator_version 10.0.0)
+  (generator_version 8.0.0)
   (uuid "ne555-tester-schematic")
   (title_block
     (title "NE555/LM555 Tester")
