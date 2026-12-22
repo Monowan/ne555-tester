@@ -201,49 +201,49 @@
   )
 
   ;; Tracks - VCC rail (net 1)
-  (gr_line (start 25.4 5.08) (end 25.4 3.81) (layer F.Cu) (width 0.25) (net 1))
-  (gr_line (start 25.4 3.81) (end 15.24 3.81) (layer F.Cu) (width 0.25) (net 1))
-  (gr_line (start 15.24 3.81) (end 15.24 5.08) (layer F.Cu) (width 0.25) (net 1))
+  (track (net 1) (layer F.Cu) (start 25.4 5.08) (end 25.4 3.81) (width 0.25))
+  (track (net 1) (layer F.Cu) (start 25.4 3.81) (end 15.24 3.81) (width 0.25))
+  (track (net 1) (layer F.Cu) (start 15.24 3.81) (end 15.24 5.08) (width 0.25))
   ;; D1 anode to VCC
-  (gr_line (start 15.24 5.08) (end 13.716 5.08) (layer F.Cu) (width 0.25) (net 9))
+  (track (net 9) (layer F.Cu) (start 15.24 5.08) (end 13.716 5.08) (width 0.25))
   ;; D1 cathode to GND
-  (gr_line (start 16.764 5.08) (end 16.764 2.54) (layer F.Cu) (width 0.25) (net 2))
-  (gr_line (start 16.764 2.54) (end 25.4 2.54) (layer F.Cu) (width 0.25) (net 2))
-  (gr_line (start 25.4 2.54) (end 25.4 15.24) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 16.764 5.08) (end 16.764 2.54) (width 0.25))
+  (track (net 2) (layer F.Cu) (start 16.764 2.54) (end 25.4 2.54) (width 0.25))
+  (track (net 2) (layer F.Cu) (start 25.4 2.54) (end 25.4 15.24) (width 0.25))
   ;; R1 pad 2 to R2 pad 1 (DISCH node)
-  (gr_line (start 16.764 15.24) (end 44.196 15.24) (layer F.Cu) (width 0.25) (net 6))
+  (track (net 6) (layer F.Cu) (start 16.764 15.24) (end 44.196 15.24) (width 0.25))
   ;; R2 pad 2 to U1 pin 6/2 (THRES/TRIG node)
-  (gr_line (start 47.244 15.24) (end 47.244 1.27) (layer F.Cu) (width 0.25) (net 5))
-  (gr_line (start 47.244 1.27) (end 31.75 1.27) (layer F.Cu) (width 0.25) (net 5))
-  (gr_line (start 31.75 1.27) (end 31.75 15.24) (layer F.Cu) (width 0.25) (net 5))
+  (track (net 5) (layer F.Cu) (start 47.244 15.24) (end 47.244 1.27) (width 0.25))
+  (track (net 5) (layer F.Cu) (start 47.244 1.27) (end 31.75 1.27) (width 0.25))
+  (track (net 5) (layer F.Cu) (start 31.75 1.27) (end 31.75 15.24) (width 0.25))
   ;; C1 pad 1 to THRES/TRIG node
-  (gr_line (start 44.45 25.4) (end 44.45 15.24) (layer F.Cu) (width 0.25) (net 5))
+  (track (net 5) (layer F.Cu) (start 44.45 25.4) (end 44.45 15.24) (width 0.25))
   ;; C1 pad 2 to GND
-  (gr_line (start 47.0 25.4) (end 47.0 2.54) (layer F.Cu) (width 0.25) (net 2))
-  (gr_line (start 47.0 2.54) (end 25.4 2.54) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 47.0 25.4) (end 47.0 2.54) (width 0.25))
+  (track (net 2) (layer F.Cu) (start 47.0 2.54) (end 25.4 2.54) (width 0.25))
   ;; C3 pad 1 to VCC
-  (gr_line (start 36.576 5.08) (end 36.576 3.81) (layer F.Cu) (width 0.25) (net 1))
-  (gr_line (start 36.576 3.81) (end 25.4 3.81) (layer F.Cu) (width 0.25) (net 1))
+  (track (net 1) (layer F.Cu) (start 36.576 5.08) (end 36.576 3.81) (width 0.25))
+  (track (net 1) (layer F.Cu) (start 36.576 3.81) (end 25.4 3.81) (width 0.25))
   ;; C3 pad 2 to GND
-  (gr_line (start 39.624 5.08) (end 39.624 2.54) (layer F.Cu) (width 0.25) (net 2))
-  (gr_line (start 39.624 2.54) (end 25.4 2.54) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 39.624 5.08) (end 39.624 2.54) (width 0.25))
+  (track (net 2) (layer F.Cu) (start 39.624 2.54) (end 25.4 2.54) (width 0.25))
   ;; C2 pad 1 to CTRL
-  (gr_line (start 23.876 15.24) (end 23.876 6.35) (layer F.Cu) (width 0.25) (net 7))
-  (gr_line (start 23.876 6.35) (end 25.4 6.35) (layer F.Cu) (width 0.25) (net 7))
+  (track (net 7) (layer F.Cu) (start 23.876 15.24) (end 23.876 6.35) (width 0.25))
+  (track (net 7) (layer F.Cu) (start 23.876 6.35) (end 25.4 6.35) (width 0.25))
   ;; C2 pad 2 to GND
-  (gr_line (start 26.924 15.24) (end 26.924 2.54) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 26.924 15.24) (end 26.924 2.54) (width 0.25))
   ;; U1 pin 3 (OUT) to R_LED pad 1
-  (gr_line (start 31.75 15.24) (end 31.75 24.376) (layer F.Cu) (width 0.25) (net 3))
+  (track (net 3) (layer F.Cu) (start 31.75 15.24) (end 31.75 24.376) (width 0.25))
   ;; R_LED pad 2 to LED pad 1
-  (gr_line (start 26.924 25.4) (end 26.924 34.536) (layer F.Cu) (width 0.25) (net 10))
+  (track (net 10) (layer F.Cu) (start 26.924 25.4) (end 26.924 34.536) (width 0.25))
   ;; LED pad 2 to GND
-  (gr_line (start 23.876 35.56) (end 23.876 2.54) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 23.876 35.56) (end 23.876 2.54) (width 0.25))
   ;; J1 pad 1 (+) to VCC
-  (gr_line (start 13.97 25.4) (end 13.97 3.81) (layer F.Cu) (width 0.25) (net 9))
-  (gr_line (start 13.97 3.81) (end 15.24 3.81) (layer F.Cu) (width 0.25) (net 9))
+  (track (net 9) (layer F.Cu) (start 13.97 25.4) (end 13.97 3.81) (width 0.25))
+  (track (net 9) (layer F.Cu) (start 13.97 3.81) (end 15.24 3.81) (width 0.25))
   ;; J1 pad 2 (-) to GND
-  (gr_line (start 16.51 25.4) (end 16.51 2.54) (layer F.Cu) (width 0.25) (net 2))
-  (gr_line (start 16.51 2.54) (end 25.4 2.54) (layer F.Cu) (width 0.25) (net 2))
+  (track (net 2) (layer F.Cu) (start 16.51 25.4) (end 16.51 2.54) (width 0.25))
+  (track (net 2) (layer F.Cu) (start 16.51 2.54) (end 25.4 2.54) (width 0.25))
 
   (gr_line (start 0 0) (end 60 0) (layer Edge.Cuts) (width 0.1))
   (gr_line (start 60 0) (end 60 45) (layer Edge.Cuts) (width 0.1))
