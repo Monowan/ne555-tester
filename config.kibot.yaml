@@ -1,4 +1,5 @@
-kibot.version: 1
+kibot:
+  version: 1
 
 outputs:
   - name: schematic_pdf
