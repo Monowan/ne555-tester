@@ -46,11 +46,6 @@ jobs:
             hardware/board.kicad_pcb \
             F.Cu > out/reports/single_layer.json
 
-          kibot -c config.kibot.yaml \
-            -b hardware/board.kicad_pcb \
-            -e hardware/board.kicad_sch \
-            -d out/pcb
-
       - name: Upload pcb-out
         if: always()
         uses: actions/upload-artifact@v4
