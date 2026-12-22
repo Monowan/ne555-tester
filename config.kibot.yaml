@@ -1,0 +1,52 @@
+kibot_version: 1
+
+outputs:
+  - name: schematic_pdf
+    type: pdf
+    input: hardware/board.kicad_sch
+    dir: out/pcb
+  - name: schematic_svg
+    type: svg
+    input: hardware/board.kicad_sch
+    dir: out/pcb
+  - name: bom_json
+    type: bom
+    format: json
+    input: hardware/board.kicad_sch
+    dir: out/pcb
+  - name: bom_csv
+    type: bom
+    format: csv
+    input: hardware/board.kicad_sch
+    dir: out/pcb
+  - name: ibom
+    type: ibom
+    input: hardware/board.kicad_pcb
+    dir: out/pcb
+  - name: gerber
+    type: gerber
+    input: hardware/board.kicad_pcb
+    dir: out/pcb
+  - name: drill
+    type: drill
+    input: hardware/board.kicad_pcb
+    dir: out/pcb
+  - name: step
+    type: step
+    input: hardware/board.kicad_pcb
+    dir: out/pcb
+  - name: render_top
+    type: png
+    input: hardware/board.kicad_pcb
+    side: top
+    dir: out/pcb
+  - name: render_bottom
+    type: png
+    input: hardware/board.kicad_pcb
+    side: bottom
+    dir: out/pcb
+  - name: render_iso
+    type: png
+    input: hardware/board.kicad_pcb
+    side: iso
+    dir: out/pcb
