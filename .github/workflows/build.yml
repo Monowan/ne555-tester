@@ -54,9 +54,26 @@ jobs:
             hardware/board.kicad_pcb \
             /usr/local/bin/freerouting-cli || true
 
-      - name: kibot (Gerber, BOM, iBoM, PDF, renders)
+      - name: kibot (Gerber, BOM, iBoM, PDF)
         run: |
           kibot -c config.kibot.yaml || true
+
+      - name: Render PCB top/bottom/iso (kicad-cli)
+        run: |
+          kicad-cli pcb render \
+            --output out/pcb/render_top.png \
+            --side top \
+            hardware/board.kicad_pcb || true
+
+          kicad-cli pcb render \
+            --output out/pcb/render_bottom.png \
+            --side bottom \
+            hardware/board.kicad_pcb || true
+
+          kicad-cli pcb render \
+            --output out/pcb/render_iso.png \
+            --side iso \
+            hardware/board.kicad_pcb || true
 
       - name: Upload pcb-out
         if: always()
@@ -148,7 +165,9 @@ jobs:
 
       - name: Convert schematic SVG to PNG
         run: |
-          convert -density 150 -background white -alpha out out/pcb/schematic.svg out/pcb/schematic.png || true
+          if [[ -f out/pcb-out/pcb/schematic.svg ]]; then
+            convert -density 150 -background white -alpha remove out/pcb-out/pcb/schematic.svg out/pcb-out/pcb/schematic.png || true
+          fi
 
       - name: Compile report (typst)
         run: typst compile --root . docs/report.typ out/docs/report.pdf || true
