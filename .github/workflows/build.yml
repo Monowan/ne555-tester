@@ -80,17 +80,11 @@ jobs:
           name: pcb-out
           path: out/
 
-      - name: System deps
+      - name: Install OpenSCAD
         run: |
           apt-get update -y || true
           apt-get install -y --no-install-recommends \
-            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3 imagemagick libfuse2 libgl1-mesa-glx libx11-6 libxext6 libxrender1 libxi6 libxrandr2 libxinerama1 libxcursor1 libfreetype6 libfontconfig1 || true
-
-      - name: Install OpenSCAD AppImage
-        run: |
-          curl -fsSL -o /tmp/openscad.AppImage \
-            "https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86_64.AppImage" || true
-          chmod +x /tmp/openscad.AppImage
+            openscad xvfb imagemagick || true
 
       - name: Install typst
         run: |
@@ -104,16 +98,14 @@ jobs:
 
       - name: Build enclosure bottom (OpenSCAD)
         run: |
-          xvfb-run -a /tmp/openscad.AppImage \
-            --appimage-extract-and-run \
+          xvfb-run -a openscad \
             --backend=manifold \
             --hardwarnings \
             -D part="bottom" \
             -o out/enclosure/box_bottom.stl \
             enclosure/box.scad > out/reports/openscad_bottom.log 2>&1 || true
 
-          xvfb-run -a /tmp/openscad.AppImage \
-            --appimage-extract-and-run \
+          xvfb-run -a openscad \
             --backend=manifold \
             --hardwarnings \
             -D part="bottom" \
@@ -125,16 +117,14 @@ jobs:
 
       - name: Build enclosure top (OpenSCAD)
         run: |
-          xvfb-run -a /tmp/openscad.AppImage \
-            --appimage-extract-and-run \
+          xvfb-run -a openscad \
             --backend=manifold \
             --hardwarnings \
             -D part="top" \
             -o out/enclosure/box_top.stl \
             enclosure/box.scad > out/reports/openscad_top.log 2>&1 || true
 
-          xvfb-run -a /tmp/openscad.AppImage \
-            --appimage-extract-and-run \
+          xvfb-run -a openscad \
             --backend=manifold \
             --hardwarnings \
             -D part="top" \
@@ -146,8 +136,7 @@ jobs:
 
       - name: Build enclosure exploded (OpenSCAD)
         run: |
-          xvfb-run -a /tmp/openscad.AppImage \
-            --appimage-extract-and-run \
+          xvfb-run -a openscad \
             --backend=manifold \
             --hardwarnings \
             -D part="exploded" \
@@ -212,7 +201,7 @@ jobs:
           fi
 
           # Enclosure renders from OpenSCAD
-          cp out/final-bundle/enclosure/box_iso.png     "$ASSETS_DIR/box_iso.png"     2>/dev/null || true
+          cp out/final-bundle/enclosure/box_bottom_iso.png     "$ASSETS_DIR/box_iso.png"     2>/dev/null || true
           cp out/final-bundle/enclosure/box_exploded.png "$ASSETS_DIR/box_exploded.png" 2>/dev/null || true
 
           # Fail loudly if any expected render is missing
