@@ -15,17 +15,6 @@
     (layer "F.Cu" 0)
     (layer "Edge.Cuts" 12)
   )
-  (setup
-    (stackup
-      (layer "F.Cu" 0)
-    )
-    (design_rules
-      (min_clearance 0.2)
-      (min_track_width 0.2)
-      (min_via 0.4)
-      (drill_min 0.2)
-    )
-  )
   (net 0 "")
   (net 1 "VCC")
   (net 2 "GND")
