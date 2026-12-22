@@ -19,21 +19,10 @@ jobs:
       - name: Prepare dirs
         run: mkdir -p out/reports out/pcb
 
-      - name: Install freerouting-cli (no Java)
-        run: |
-          curl -fsSL -o /tmp/fr.tar.gz \
-            "https://github.com/freerouting/freerouting-cli/releases/download/v2.6.0/freerouting-cli-2.6.0-linux-x64.tar.gz"
-          tar -xzf /tmp/fr.tar.gz -C /tmp
-          BIN=$(find /tmp -type f -name 'freerouting-cli*' -o -name 'freerouting*' | head -1)
-          chmod +x "$BIN"
-          ln -sf "$BIN" /usr/local/bin/freerouting-cli
-          freerouting-cli --version || true
-
       - name: Smoke test (no board)
         run: |
           echo "== kicad-cli =="; kicad-cli --version || true
           echo "== kibot =="; kibot --version || true
-          echo "== freerouting-cli =="; freerouting-cli --version || true
 
       - name: Full PCB flow
         run: |
@@ -43,10 +32,6 @@ jobs:
             --exit-code-violations \
             --output out/reports/erc.json \
             hardware/board.kicad_sch
-
-          python3 scripts/route_single_layer.py \
-            hardware/board.kicad_pcb \
-            /usr/local/bin/freerouting-cli
 
           kicad-cli pcb drc \
             --schematic-parity \
