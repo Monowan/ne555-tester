@@ -58,23 +58,6 @@ jobs:
         run: |
           kibot -c config.kibot.yaml || true
 
-      - name: Render PCB top/bottom/iso (kicad-cli)
-        run: |
-          kicad-cli pcb render \
-            --output out/pcb/render_top.png \
-            --side top \
-            hardware/board.kicad_pcb || true
-
-          kicad-cli pcb render \
-            --output out/pcb/render_bottom.png \
-            --side bottom \
-            hardware/board.kicad_pcb || true
-
-          kicad-cli pcb render \
-            --output out/pcb/render_iso.png \
-            --side iso \
-            hardware/board.kicad_pcb || true
-
       - name: Upload pcb-out
         if: always()
         uses: actions/upload-artifact@v4
@@ -101,7 +84,7 @@ jobs:
         run: |
           apt-get update -y || true
           apt-get install -y --no-install-recommends \
-            openscad xvfb imagemagick || true
+            openscad xvfb imagemagick kicad || true
 
       - name: Install typst
         run: |
@@ -109,6 +92,23 @@ jobs:
             "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz" || true
           tar -xJf /tmp/typst.tar.xz -C /tmp || true
           install -m 0755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst || true
+
+      - name: Render PCB top/bottom/iso (kicad-cli)
+        run: |
+          kicad-cli pcb render \
+            --output out/pcb/render_top.png \
+            --side top \
+            hardware/board.kicad_pcb || true
+
+          kicad-cli pcb render \
+            --output out/pcb/render_bottom.png \
+            --side bottom \
+            hardware/board.kicad_pcb || true
+
+          kicad-cli pcb render \
+            --output out/pcb/render_iso.png \
+            --side iso \
+            hardware/board.kicad_pcb || true
 
       - name: Prepare dirs
         run: mkdir -p out/enclosure out/docs
@@ -209,19 +209,19 @@ jobs:
           ASSETS_DIR="docs/assets"
           rm -f "$ASSETS_DIR"/*.png
 
-          # PCB renders from kibot (real KiCad renders)
-          cp out/pcb-out/pcb/render_top.png     "$ASSETS_DIR/pcb_top.png"     2>/dev/null || true
-          cp out/pcb-out/pcb/render_bottom.png  "$ASSETS_DIR/pcb_bottom.png"  2>/dev/null || true
-          cp out/pcb-out/pcb/render_iso.png     "$ASSETS_DIR/pcb_iso.png"     2>/dev/null || true
+          # PCB renders from kicad-cli
+          cp out/pcb/render_top.png     "$ASSETS_DIR/pcb_top.png"     2>/dev/null || true
+          cp out/pcb/render_bottom.png  "$ASSETS_DIR/pcb_bottom.png"  2>/dev/null || true
+          cp out/pcb/render_iso.png     "$ASSETS_DIR/pcb_iso.png"     2>/dev/null || true
 
-          # Schematic: kibot makes SVG, convert to PNG
+          # Schematic: convert SVG to PNG
           if [[ -f out/pcb-out/pcb/schematic.svg ]]; then
-            convert -density 150 -background white -alpha out out/pcb-out/pcb/schematic.svg "$ASSETS_DIR/schematic.png" || true
+            convert -density 150 -background white -alpha remove out/pcb-out/pcb/schematic.svg "$ASSETS_DIR/schematic.png" || true
           fi
 
           # Enclosure renders from OpenSCAD
-          cp out/final-bundle/enclosure/box_bottom_iso.png     "$ASSETS_DIR/box_iso.png"     2>/dev/null || true
-          cp out/final-bundle/enclosure/box_exploded.png "$ASSETS_DIR/box_exploded.png" 2>/dev/null || true
+          cp out/enclosure/box_bottom_iso.png     "$ASSETS_DIR/box_iso.png"     2>/dev/null || true
+          cp out/enclosure/box_exploded.png "$ASSETS_DIR/box_exploded.png" 2>/dev/null || true
 
           # Fail loudly if any expected render is missing
           for f in pcb_top pcb_bottom pcb_iso schematic box_iso box_exploded; do
