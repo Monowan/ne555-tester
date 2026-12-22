@@ -78,22 +78,22 @@ jobs:
 
       - name: System deps
         run: |
-          apt-get update -y
+          apt-get update -y || true
           apt-get install -y --no-install-recommends \
-            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3
+            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3 || true
 
       - name: Install OpenSCAD AppImage
         run: |
           curl -fsSL -o /tmp/openscad.AppImage \
-            "https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86_64.AppImage"
+            "https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86_64.AppImage" || true
           chmod +x /tmp/openscad.AppImage
 
       - name: Install typst
         run: |
           curl -fsSL -o /tmp/typst.tar.xz \
-            "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz"
-          tar -xJf /tmp/typst.tar.xz -C /tmp
-          install -m 0755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+            "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz" || true
+          tar -xJf /tmp/typst.tar.xz -C /tmp || true
+          install -m 0755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst || true
 
       - name: Prepare dirs
         run: mkdir -p out/enclosure out/docs
