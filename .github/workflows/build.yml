@@ -17,13 +17,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare dirs
-        run: mkdir -p out/reports out/pcb
+        run: mkdir -p out/reports out/pcb out/gerber
 
       - name: Smoke test (no board)
         run: |
           echo "== kicad-cli =="; kicad-cli --version || true
 
-      - name: Full PCB flow
+      - name: ERC (schematic check)
+        run: |
+          kicad-cli sch erc \
+            --exit-code-first \
+            --format json \
+            --output out/reports/erc.json \
+            hardware/board.kicad_sch || true
+
+      - name: Full PCB flow (DRC + single-layer check)
         run: |
           kicad-cli pcb drc \
             --severity-all \
@@ -35,6 +43,16 @@ jobs:
           python3 scripts/check_single_layer.py \
             hardware/board.kicad_pcb \
             F.Cu > out/reports/single_layer.json
+
+      - name: Route single-layer (FreeRouting)
+        run: |
+          python3 scripts/route_single_layer.py \
+            hardware/board.kicad_pcb \
+            /usr/local/bin/freerouting-cli || true
+
+      - name: kibot (Gerber, BOM, iBoM, PDF)
+        run: |
+          kibot -c config.kibot.yaml || true
 
       - name: Upload pcb-out
         if: always()
