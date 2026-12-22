@@ -22,7 +22,6 @@ jobs:
       - name: Smoke test (no board)
         run: |
           echo "== kicad-cli =="; kicad-cli --version || true
-          echo "== kibot =="; kibot --version || true
 
       - name: Full PCB flow
         run: |
