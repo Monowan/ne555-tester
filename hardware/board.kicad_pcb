@@ -6,15 +6,6 @@
     (layer "F.Cu" 0)
     (layer "Edge.Cuts" 12)
   )
-  (setup
-    (stackup
-      (layer "F.Cu" 0 "signal" "Copper" "")
-    )
-    (padsettings
-      (smoothing 0.0)
-      (rounding_ratio 0.25)
-    )
-  )
   (net 0 "")
   (net 1 "VCC")
   (net 2 "GND")
