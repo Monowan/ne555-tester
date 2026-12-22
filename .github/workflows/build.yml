@@ -1,0 +1,179 @@
+name: Electronics CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/assets/**'
+      - 'README.md'
+  workflow_dispatch:
+
+jobs:
+  pcb:
+    runs-on: ubuntu-latest
+    container: ghcr.io/inti-cmnb/kicad10_auto_full:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare dirs
+        run: mkdir -p out/reports out/pcb
+
+      - name: Install freerouting-cli (no Java)
+        run: |
+          curl -fsSL -o /tmp/fr.tar.gz \
+            "https://github.com/freerouting/freerouting-cli/releases/download/v2.6.0/freerouting-cli-2.6.0-linux-x64.tar.gz"
+          tar -xzf /tmp/fr.tar.gz -C /tmp
+          BIN=$(find /tmp -type f -name 'freerouting-cli*' -o -name 'freerouting*' | head -1)
+          chmod +x "$BIN"
+          ln -sf "$BIN" /usr/local/bin/freerouting-cli
+          freerouting-cli --version || true
+
+      - name: Smoke test (no board)
+        if: !files('hardware/board.kicad_sch')
+        run: |
+          echo "== kicad-cli =="; kicad-cli --version || true
+          echo "== kibot =="; kibot --version || true
+          echo "== freerouting-cli =="; freerouting-cli --version || true
+
+      - name: Full PCB flow
+        if: files('hardware/board.kicad_sch')
+        run: |
+          kicad-cli sch erc \
+            --format json \
+            --severity-all \
+            --exit-code-violations \
+            --output out/reports/erc.json \
+            hardware/board.kicad_sch
+
+          python3 scripts/route_single_layer.py \
+            hardware/board.kicad_pcb \
+            /usr/local/bin/freerouting-cli
+
+          kicad-cli pcb drc \
+            --schematic-parity \
+            --refill-zones \
+            --severity-all \
+            --exit-code-violations \
+            --format json \
+            --output out/reports/drc.json \
+            hardware/board.kicad_pcb
+
+          python3 scripts/check_single_layer.py \
+            hardware/board.kicad_pcb \
+            F.Cu > out/reports/single_layer.json
+
+          kibot -c config.kibot.yaml \
+            -b hardware/board.kicad_pcb \
+            -e hardware/board.kicad_sch \
+            -d out/pcb
+
+      - name: Upload pcb-out
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pcb-out
+          path: out/
+          retention-days: 1
+
+  enclosure_and_docs:
+    needs: pcb
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download pcb-out
+        uses: actions/download-artifact@v4
+        with:
+          name: pcb-out
+          path: out/
+
+      - name: System deps
+        run: |
+          apt-get update -y
+          apt-get install -y --no-install-recommends \
+            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3
+
+      - name: Install OpenSCAD AppImage
+        run: |
+          curl -fsSL -o /tmp/openscad.AppImage \
+            "https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC1/OpenSCAD-2026.11-RC1-x86_64.AppImage"
+          chmod +x /tmp/openscad.AppImage
+
+      - name: Install typst
+        run: |
+          curl -fsSL -o /tmp/typst.tar.xz \
+            "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz"
+          tar -xJf /tmp/typst.tar.xz -C /tmp
+          install -m 0755 /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+
+      - name: Prepare dirs
+        run: mkdir -p out/enclosure out/docs
+
+      - name: Build enclosure bottom (OpenSCAD)
+        run: |
+          xvfb-run -a /tmp/openscad.AppImage \
+            --appimage-extract-and-run \
+            --backend=manifold \
+            --hardwarnings \
+            -D part="bottom" \
+            -o out/enclosure/box_bottom.stl \
+            enclosure/box.scad > out/reports/openscad_bottom.log 2>&1 || true
+
+          xvfb-run -a /tmp/openscad.AppImage \
+            --appimage-extract-and-run \
+            --backend=manifold \
+            --hardwarnings \
+            -D part="bottom" \
+            --imgsize=1280,960 \
+            --autocenter \
+            --viewall \
+            -o out/enclosure/box_bottom_iso.png \
+            enclosure/box.scad >> out/reports/openscad_bottom.log 2>&1 || true
+
+      - name: Build enclosure top (OpenSCAD)
+        run: |
+          xvfb-run -a /tmp/openscad.AppImage \
+            --appimage-extract-and-run \
+            --backend=manifold \
+            --hardwarnings \
+            -D part="top" \
+            -o out/enclosure/box_top.stl \
+            enclosure/box.scad > out/reports/openscad_top.log 2>&1 || true
+
+          xvfb-run -a /tmp/openscad.AppImage \
+            --appimage-extract-and-run \
+            --backend=manifold \
+            --hardwarnings \
+            -D part="top" \
+            --imgsize=1280,960 \
+            --autocenter \
+            --viewall \
+            -o out/enclosure/box_top_iso.png \
+            enclosure/box.scad >> out/reports/openscad_top.log 2>&1 || true
+
+      - name: Build enclosure exploded (OpenSCAD)
+        run: |
+          xvfb-run -a /tmp/openscad.AppImage \
+            --appimage-extract-and-run \
+            --backend=manifold \
+            --hardwarnings \
+            -D part="exploded" \
+            --imgsize=1280,960 \
+            --autocenter \
+            --viewall \
+            -o out/enclosure/box_exploded.png \
+            enclosure/box.scad >> out/reports/openscad_exploded.log 2>&1 || true
+
+      - name: Compile report (typst)
+        run: typst compile --root . docs/report.typ out/docs/report.pdf
+
+      - name: Upload final-bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-bundle
+          path: out/
+          retention-days: 1
