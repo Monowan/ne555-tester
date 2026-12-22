@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/assets/**'
+      - 'docs/releases/**'
       - 'README.md'
   workflow_dispatch:
 
@@ -221,6 +222,14 @@ jobs:
             fi
           done
 
-      - name: Skip commit (renders already in docs/releases/)
+      - name: Commit and push real renders to docs/releases
         run: |
-          echo "Skipping git commit/push — pre-committed renders are in docs/releases/ and referenced by README."
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add docs/releases/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish real renders from CI ${{ github.run_id }}"
+            git push
+          else
+            echo "No render changes to commit."
+          fi
