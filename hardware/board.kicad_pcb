@@ -12,12 +12,12 @@
     (company "Open Source")
   )
   (layers
-    (layer "F.Cu" 0 copper)
-    (layer "Edge.Cuts" 12 user)
+    (layer "F.Cu" 0)
+    (layer "Edge.Cuts" 12)
   )
   (setup
     (stackup
-      (layer "F.Cu" 0 copper)
+      (layer "F.Cu" 0)
     )
     (design_rules
       (min_clearance 0.2)
