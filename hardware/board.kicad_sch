@@ -1,7 +1,4 @@
-(kicad_sch
-  (version 10.0.0)
-  (generator "kicad_sch")
-  (generator_version 10.0.0)
+(kicad_sch (version 10.0.0) (generator "kicad_sch") (generator_version "10.0.0")
   (uuid "ne555-tester-schematic")
   (title_block
     (title "NE555/LM555 Tester")
@@ -17,7 +14,6 @@
   (lib_symbols)
   (schematic
     (page_settings
-      (paper "A4")
       (title_block (title "NE555/LM555 Tester") (company "Open Source") (rev "v1.0") (date "2026-12-22") (source "ne555-tester") (comment1 "Single-layer astable multivibrator tester") (comment2 "5-9 V DC, ~1 Hz blinking LED") (comment3 "Pin 1 mark on silkscreen") (comment4 ""))
     )
     (sheets

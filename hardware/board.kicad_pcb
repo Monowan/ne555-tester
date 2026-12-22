@@ -3,8 +3,8 @@
   (page "A4")
   (title_block (title "NE555/LM555 Tester") (rev "v1.0") (company "Open Source"))
   (layers
-    (layer "F.Cu" 0 (type signal))
-    (layer "Edge.Cuts" 12 (type user_1))
+    (layer "F.Cu" 0)
+    (layer "Edge.Cuts" 12)
   )
   (setup
     (stackup
