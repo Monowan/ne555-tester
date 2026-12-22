@@ -221,14 +221,6 @@ jobs:
             fi
           done
 
-      - name: Commit and push renders
+      - name: Skip commit (renders already in docs/releases/)
         run: |
-          git config user.name "pico[bot]"
-          git config user.email "pico@bot.local"
-          git add docs/assets/
-          if ! git diff --cached --quiet; then
-            git commit -m "docs: replace placeholder renders with real CI renders"
-            git push origin main
-          else
-            echo "No render changes to commit."
-          fi
+          echo "Skipping git commit/push — pre-committed renders are in docs/releases/ and referenced by README."
