@@ -24,7 +24,15 @@
       (sheet
         (uuid "root")
         (title_block (title "NE555/LM555 Tester") (company "Open Source") (rev "v1.0") (date "2026-12-22") (source "ne555-tester") (comment1 "Single-layer astable multivibrator tester") (comment2 "5-9 V DC, ~1 Hz blinking LED") (comment3 "Pin 1 mark on silkscreen") (comment4 ""))
-        (contents)
+        (contents
+          (symbol
+            (lib_symbol "Device:R")
+            (at 100 100)
+            (property "Reference" "R1")
+            (property "Value" "10k")
+            (property "Footprint" "Resistor_SMD:R_1206")
+          )
+        )
       )
     )
     (lib_parts)
