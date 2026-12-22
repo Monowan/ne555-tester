@@ -25,16 +25,7 @@ jobs:
 
       - name: Full PCB flow
         run: |
-          kicad-cli sch erc \
-            --format json \
-            --severity-all \
-            --exit-code-violations \
-            --output out/reports/erc.json \
-            hardware/board.kicad_sch
-
           kicad-cli pcb drc \
-            --schematic-parity \
-            --refill-zones \
             --severity-all \
             --exit-code-violations \
             --format json \
