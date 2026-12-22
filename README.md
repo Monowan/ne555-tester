@@ -122,7 +122,10 @@ $$f \approx \frac{1.44}{(10000 + 2 \cdot 68000) \cdot 0.00001} \approx \frac{1.4
 | BOM (JSON/CSV) | `docs/releases/` або GitHub Release v1.0 |
 | iBoM | `docs/releases/` або GitHub Release v1.0 |
 | PDF звіт | `docs/releases/report.pdf` або GitHub Release v1.0 |
-| PNG рендери | `docs/assets/` |
+| PNG рендери (PCB) | `docs/releases/pcb_top.png`, `pcb_bottom.png`, `pcb_iso.png` |
+| PNG рендери (схема) | `docs/releases/schematic.png` |
+| PNG рендери (корпус) | `docs/releases/box_iso.png`, `box_exploded.png` |
+| Всі рендери | `docs/assets/` (комічено в репозиторій) |
 
 GitHub Release v1.0: https://github.com/Monowan/ne555-tester/releases/tag/v1.0
 
