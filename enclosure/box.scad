@@ -156,10 +156,14 @@ module assembly() {
 // ---- Part selection ----
 if (part == "bottom") {
     bottom();
-} else if (part == "top") {
-    lid();
-} else if (part == "exploded") {
-    exploded();
 } else {
-    assembly();
+    if (part == "top") {
+        lid();
+    } else {
+        if (part == "exploded") {
+            exploded();
+        } else {
+            assembly();
+        }
+    }
 }
