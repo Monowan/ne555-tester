@@ -84,7 +84,7 @@ jobs:
         run: |
           apt-get update -y || true
           apt-get install -y --no-install-recommends \
-            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3 imagemagick || true
+            xvfb libgl1 libegl1 libxkbcommon0 libdbus-1-3 imagemagick libfuse2 libgl1-mesa-glx libx11-6 libxext6 libxrender1 libxi6 libxrandr2 libxinerama1 libxcursor1 libfreetype6 libfontconfig1 || true
 
       - name: Install OpenSCAD AppImage
         run: |
