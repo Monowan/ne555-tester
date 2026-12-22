@@ -26,7 +26,7 @@ jobs:
       - name: ERC (schematic check)
         run: |
           kicad-cli sch erc \
-            --exit-code-first \
+            --exit-code-violations \
             --format json \
             --output out/reports/erc.json \
             hardware/board.kicad_sch || true
