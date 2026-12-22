@@ -28,10 +28,6 @@ outputs:
     type: gerber
     input: hardware/board.kicad_pcb
     dir: out/pcb
-  - name: drill
-    type: drill
-    input: hardware/board.kicad_pcb
-    dir: out/pcb
   - name: step
     type: step
     input: hardware/board.kicad_pcb
